@@ -164,6 +164,55 @@ div.lazy {
     overflow-y: hidden;
 }
 
+.resume .mx-2 { margin-inline: 0 !important; }
+.resume .media img { width: 24px !important; margin-right: .6rem !important; }
+.resume li { font-size: .95rem; }
+.resume li + li { margin-top: .85rem; }
+.resume em, .cv em { color: #626b74; padding-left: .5rem; }
+.resume .small.d-flex { flex-wrap: wrap; font-size: .85rem; }
+.resume h6 { margin-bottom: 1rem; }
+@media (max-width: 767px) { .resume .col-md-6 + .col-md-6 { margin-top: 1.5rem; } }
+.cv { max-width: 900px; }
+.cv h2 { font-size: 1.12em; margin: 1.4em 0 .6em; border-bottom: 1px solid #aaa7; padding-bottom: .35em; }
+@media print {
+    body { padding: 0; }
+    .footer, .navbar { display: none; }
+    .cv.p-md-5 { padding: 0 !important; font-size: 10pt; line-height: 1.35; }
+    .cv p { break-inside: avoid; margin-bottom: .65em; }
+}
+.pang-link, .panghu button, #pang-photo button {
+    background: transparent; padding: 0; border: 0; color: inherit;
+}
+.pang-link { text-decoration: underline dotted; text-underline-offset: .2em; }
+.pang-link:hover { color: #2677bd; }
+.panghu button { height: 100%; display: block; }
+#pang-photo {
+    padding: 0; border: 0; border-radius: .6rem; width: min(90vw, 460px);
+    box-shadow: 0 10px 60px #0004;
+}
+#pang-photo::backdrop { background: #10172099; }
+#pang-photo button { width: 36px; font-size: 1.5rem; }
+#pang-photo img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+@media screen and (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+    body.bg-light, .navbar.bg-light { background: #15191e !important; color: #e1e6eb; }
+    .bg-white, .card, .modal-content, .list-group-item, #pang-photo {
+        background: #20262d !important; color: #e1e6eb;
+    }
+    .navbar-light .navbar-brand, .navbar-light .navbar-nav .active > .nav-link,
+    .navbar-light .nav-link:hover, .text-body, .text-dark, .close { color: #f3f6fa !important; }
+    .text-muted, .resume em, .cv em, .navbar-light .navbar-nav .nav-link,
+    .navbar-light .navbar-toggler, .btn-outline-secondary, .blog-content blockquote { color: #b8c3cf !important; }
+    a, .pang-link:hover, .navbar-light .navbar-brand:hover { color: #8bc7ff; }
+    a:hover { color: #c7e4ff; }
+    hr, .border-top, .border-bottom, .blog-content th, .blog-content td,
+    .blog-content h2, .list-group-item, .modal-header { border-color: #414a54 !important; }
+    .blog-toc, .blog-content th, .blog-content tbody tr:nth-child(even),
+    .badge-light, .list-group-item-action:hover { background: #2a323e; color: #e1e6eb; }
+    .footer-alignment::before { filter: brightness(.72) saturate(.8); }
+    .panghu svg { filter: none; }
+}
+
 .footer-alignment {
     position: relative;
     --tile-width: 1120px;
@@ -211,6 +260,7 @@ div.lazy {
         animation: pang-walk var(--trip) linear infinite;
     }
     .panghu svg { animation: pang-turn var(--trip) steps(1) infinite; }
+    .panghu button { animation: pang-rest var(--trip) linear infinite; transform-origin: center bottom; }
     .pang-leg { animation: pang-step .86s linear infinite; }
     .pang-front { animation-delay: -.22s; }
     .pang-back-far { animation-delay: -.43s; }
@@ -218,14 +268,26 @@ div.lazy {
     .pang-tail { animation: pang-swish 1.6s ease-in-out infinite alternate; }
     .pang-body, .pang-face { animation: pang-bob .43s ease-in-out infinite alternate; }
     .pang-eyes { animation: pang-blink 4.7s infinite; }
-    .footer-alignment:hover::before, .footer-alignment:hover .panghu,
-    .footer-alignment:hover .panghu * { animation-play-state: paused; }
+    .footer-alignment:has(button:focus-visible) .panghu,
+    .footer-alignment:has(button:focus-visible) .panghu * { animation-play-state: paused; }
+    @media (hover: hover) {
+        .footer-alignment:hover::before, .footer-alignment:hover .panghu,
+        .footer-alignment:hover .panghu * { animation-play-state: paused; }
+    }
+    .panghu button:is(:hover,:focus-visible) .pang-face {
+        animation: none; transform: rotate(-9deg);
+    }
+    .panghu button:is(:hover,:focus-visible) .pang-leg { animation: none; }
 }
 
+@keyframes pang-rest {
+    0%, 28%, 32%, 78%, 82%, 100% { transform: scaleY(1); }
+    29%, 31%, 79%, 81% { transform: scaleY(.87); }
+}
 @keyframes pang-walk {
     0%, 100% { transform: translateX(40%); }
-    30% { transform: translateX(100%); }
-    80% { transform: translateX(0); }
+    28%, 32% { transform: translateX(100%); }
+    78%, 82% { transform: translateX(0); }
 }
 @keyframes pang-turn {
     0%, 80% { transform: scaleX(1); }

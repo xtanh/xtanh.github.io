@@ -13,13 +13,13 @@ orcid: 0009-0008-8030-6670
 short_bio_text_justify: false
 short_bio: >-
   <p>
-    I am a first-year PhD student in Bioinformatics at Shanghai Jiao Tong University. My research focuses on applying artificial intelligence to the design and optimization of proteins, enzymes, and antibodies.
+    I'm a first-year PhD student in Bioinformatics at Shanghai Jiao Tong University. I use AI to design and optimize proteins, with a particular interest in enzymes and antibodies.
   </p>
   <p>
-    I used to be a dedicated distance runner, with a personal best of 19 minutes for the 5K. I completed my first half-marathon in Shangyu, Shaoxing. More recently, I have developed a strong interest in strength training—especially deadlifts.
+    I used to run a lot. My 5K personal best is 19 minutes, and I ran my first half marathon in Shangyu, Shaoxing. These days, I'm more into strength training, especially deadlifts.
   </p>
   <p>
-    Outside of research and training, I enjoy spending time outdoors and connecting with people. I also have a cat named Panghu (胖虎), who brings plenty of fun to my everyday life.
+    I love the outdoors, meeting new people, and spending time with my cat, <button type="button" class="pang-link" data-panghu>Panghu (胖虎)</button>. You might spot him wandering around at the bottom of this page.
   </p>
 
 portrait_url: /assets/images/photos/hong-tan-outdoors.jpg

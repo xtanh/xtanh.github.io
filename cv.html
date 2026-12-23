@@ -1,0 +1,29 @@
+---
+layout: default
+title: Curriculum Vitae
+permalink: /cv/
+---
+{% assign person = site.data.profile %}
+<article class="cv mx-auto p-4 p-md-5 bg-white shadow-sm">
+    <button class="btn btn-sm btn-outline-secondary float-right d-print-none" onclick="window.print()">Print / Save PDF</button>
+    <h1 class="h3">{{ person.primary_name }} {{ person.secondary_name }}</h1>
+    <a href="mailto:{{ person.email | encode_email }}">{{ person.email | replace: '@', ' (at) ' }}</a> ·
+    <a href="https://orcid.org/{{ person.orcid }}">ORCID {{ person.orcid }}</a>
+    <h2>Research interests</h2>
+    AI for protein design and optimization, especially enzymes and antibodies.
+    <h2>Education</h2>
+    {% for item in person.education %}
+    <div class="d-flex flex-wrap justify-content-between"><span>{{ item.position }}, {{ item.name }}</span><em>{{ item.date }}</em></div>
+    {% endfor %}
+    <h2>Publications and preprints</h2>
+    {% assign papers = site.publications | sort: 'date' | reverse %}
+    {% for paper in papers %}
+    <p><a href="{{ paper.links.Paper }}">{{ paper.title | escape }}</a><br>
+    {% include widgets/author_list.html authors=paper.authors %}
+    <br><em>{{ paper.pub }}</em> {{ paper.pub_date }}</p>
+    {% endfor %}
+    <h2>Honors &amp; awards</h2>
+    {% for item in person.awards %}
+    <div class="d-flex justify-content-between"><span>{{ item.name }}</span><em>{{ item.date }}</em></div>
+    {% endfor %}
+</article>

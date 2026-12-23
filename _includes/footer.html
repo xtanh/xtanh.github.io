@@ -1,7 +1,23 @@
 <footer class="footer">
-    <div class="footer-alignment" aria-hidden="true">
-        <div class="panghu" title="胖虎 · Panghu">{% include panghu.svg %}</div>
+    <div class="footer-alignment">
+        <div class="panghu"><button type="button" data-panghu aria-label="Meet Panghu" title="胖虎 · Panghu">{% include panghu.svg %}</button></div>
     </div>
+    <dialog id="pang-photo" aria-labelledby="pang-title">
+        <div class="d-flex align-items-center justify-content-between px-3 py-2">
+            <strong id="pang-title">Meet Panghu!</strong>
+            <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+        </div>
+        <img src="{{ '/assets/images/photos/panghu.png' | relative_url }}" loading="lazy" width="952" height="824" alt="Panghu tilting his head, with a white chest and white paws">
+    </dialog>
+    <script>
+        const photo = document.getElementById('pang-photo');
+        document.querySelectorAll('[data-panghu]').forEach(button => {
+            button.addEventListener('click', () => photo.showModal());
+        });
+        photo.addEventListener('click', event => {
+            if (event.target === photo) photo.close();
+        });
+    </script>
     <div class="container">
         <div class="row my-3">
             <div class="col-6">
