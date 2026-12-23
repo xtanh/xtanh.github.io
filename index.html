@@ -32,6 +32,6 @@ navbar_title: Home
     {% endif %}
 {% endif %}
 
-{% if site.analytics.enabled and site.analytics.share_url %}
+{% if site.data.display.homepage.show_visitors and site.analytics.enabled and site.analytics.share_url %}
     {% include widgets/visitor_stats.html %}
 {% endif %}

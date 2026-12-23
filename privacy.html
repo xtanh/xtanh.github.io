@@ -13,7 +13,7 @@ permalink: /privacy/
                 {% if site.analytics.enabled %}
                 <p>This website uses Umami to collect aggregate traffic statistics, including visits, popular pages, referrers, devices, and approximate geographic region.</p>
                 <p>Umami does not place analytics cookies. Location is approximate and is used only for aggregate reporting.</p>
-                {% if site.analytics.share_url %}
+                {% if site.data.display.homepage.show_visitors and site.analytics.share_url %}
                 <p>A brief aggregate visitor count and location map are shown at the bottom of the homepage.</p>
                 {% endif %}
                 {% else %}
