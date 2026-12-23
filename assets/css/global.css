@@ -164,6 +164,36 @@ div.lazy {
     overflow-y: hidden;
 }
 
+.footer-alignment {
+    --tile-width: 1120px;
+    height: 56px;
+    margin-top: 1.5rem;
+    overflow: hidden;
+}
+
+.footer-alignment::before {
+    content: "";
+    display: block;
+    height: 100%;
+    width: calc(100% + var(--tile-width));
+    background: url("../images/alignment.svg") repeat-x 0 0 / var(--tile-width) 100%;
+    animation: alignment-drift 64s linear infinite;
+}
+
+@keyframes alignment-drift {
+    to { transform: translateX(calc(0px - var(--tile-width))); }
+}
+
+.footer-alignment:hover::before { animation-play-state: paused; }
+
+@media (max-width: 575.98px) {
+    .footer-alignment { --tile-width: 960px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-alignment::before { animation: none; }
+}
+
 .visitor-summary {
     display: grid;
     grid-template-columns: minmax(120px, 0.35fr) minmax(0, 1fr);
