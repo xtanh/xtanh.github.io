@@ -165,6 +165,7 @@ div.lazy {
 }
 
 .footer-alignment {
+    position: relative;
     --tile-width: 1120px;
     height: 56px;
     margin-top: 1.5rem;
@@ -184,10 +185,70 @@ div.lazy {
     to { transform: translateX(calc(0px - var(--tile-width))); }
 }
 
-.footer-alignment:hover::before { animation-play-state: paused; }
+.panghu {
+    position: absolute;
+    inset: 0;
+    width: calc(100% - 82px);
+    transform: translateX(40%);
+}
+
+.panghu svg {
+    display: block;
+    width: auto;
+    height: 100%;
+    filter: drop-shadow(0 1px 1px #fff9);
+}
+
+.pang-tail { transform-origin: 14px 17px; }
+.pang-face { transform-origin: 32px 16px; }
+.pang-eyes { transform-origin: 32px 12px; }
+.pang-back, .pang-back-far { transform-origin: 15px 19px; }
+.pang-front, .pang-front-far { transform-origin: 27px 19px; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .panghu {
+        --trip: 44s;
+        animation: pang-walk var(--trip) linear infinite;
+    }
+    .panghu svg { animation: pang-turn var(--trip) steps(1) infinite; }
+    .pang-leg { animation: pang-step .86s linear infinite; }
+    .pang-front { animation-delay: -.22s; }
+    .pang-back-far { animation-delay: -.43s; }
+    .pang-front-far { animation-delay: -.65s; }
+    .pang-tail { animation: pang-swish 1.6s ease-in-out infinite alternate; }
+    .pang-body, .pang-face { animation: pang-bob .43s ease-in-out infinite alternate; }
+    .pang-eyes { animation: pang-blink 4.7s infinite; }
+    .footer-alignment:hover::before, .footer-alignment:hover .panghu,
+    .footer-alignment:hover .panghu * { animation-play-state: paused; }
+}
+
+@keyframes pang-walk {
+    0%, 100% { transform: translateX(40%); }
+    30% { transform: translateX(100%); }
+    80% { transform: translateX(0); }
+}
+@keyframes pang-turn {
+    0%, 80% { transform: scaleX(1); }
+    30% { transform: scaleX(-1); }
+}
+@keyframes pang-step {
+    0%, 100% { transform: rotate(-23deg); }
+    55% { transform: rotate(23deg); }
+    78% { transform: translateY(-2px) rotate(0); }
+}
+@keyframes pang-swish {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(13deg); }
+}
+@keyframes pang-bob { to { transform: translateY(-.65px); } }
+@keyframes pang-blink {
+    0%, 93%, 97%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(.12); }
+}
 
 @media (max-width: 575.98px) {
     .footer-alignment { --tile-width: 960px; height: 48px; }
+    .panghu { --trip: 22s; width: calc(100% - 71px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
