@@ -180,19 +180,68 @@ div.lazy {
     .cv.p-md-5 { padding: 0 !important; font-size: 10pt; line-height: 1.35; }
     .cv p { break-inside: avoid; margin-bottom: .65em; }
 }
-.pang-link, .panghu button, #pang-photo button {
+@media screen {
+    body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+    .footer { margin-top: auto; display: flow-root; }
+}
+.profile-portrait {
+    width: 220px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.profile-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 90% center;
+    transform: scale(1.18);
+    transform-origin: 50% 68%;
+}
+@media (max-width: 767px) {
+    .profile-portrait { width: 56px; flex-shrink: 0; }
+    .profile-portrait img { transform: scale(1.5); }
+}
+.profile-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1.2rem;
+    color: #48515b;
+    --accent: #1769bf;
+    --github: #15191e;
+    --wechat: #087f45;
+    --orcid: #577700;
+}
+html[data-theme="dark"] .profile-contacts {
+    color: #c9d1db;
+    --accent: #8bc7ff;
+    --github: #fff;
+    --wechat: #55d695;
+    --orcid: #b4d75e;
+}
+.profile-contacts button, .panghu button {
     background: transparent; padding: 0; border: 0; color: inherit;
 }
-.pang-link { text-decoration: underline dotted; text-underline-offset: .2em; }
-.pang-link:hover { color: #2677bd; }
-.panghu button { height: 100%; display: block; }
-#pang-photo {
-    padding: 0; border: 0; border-radius: .6rem; width: min(90vw, 460px);
-    box-shadow: 0 10px 60px #0004;
+.profile-contacts .github { --accent: var(--github); }
+.profile-contacts .wechat { --accent: var(--wechat); }
+.profile-contacts .orcid { --accent: var(--orcid); }
+html body .profile-contacts a { color: inherit; }
+html body .profile-contacts :is(a, button):is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: none;
 }
-#pang-photo::backdrop { background: #10172099; }
-#pang-photo button { width: 36px; font-size: 1.5rem; }
-#pang-photo img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; }
+.contact-email { display: inline-flex; align-items: center; }
+#copy-email { position: relative; width: 2rem; height: 2rem; }
+#copy-email [role="status"]:not(:empty) {
+    position: absolute; right: 0; bottom: 100%; padding: .2rem .55rem;
+    border-radius: .3rem; background: #343a40; color: white; white-space: nowrap; font-size: .85rem;
+}
+@media (max-width: 380px) {
+    .contact-email { font-size: .875rem; }
+    .contact-email .fa-at { display: none; }
+}
+.panghu button { height: 100%; display: block; }
 #theme-toggle {
     width: 40px;
     height: 40px;
@@ -208,14 +257,14 @@ div.lazy {
 @media screen {
     html[data-theme="dark"] { color-scheme: dark; }
     html[data-theme="dark"] body.bg-light, html[data-theme="dark"] .navbar.bg-light { background: #15191e !important; color: #e1e6eb; }
-    html[data-theme="dark"] .bg-white, html[data-theme="dark"] .card, html[data-theme="dark"] .modal-content, html[data-theme="dark"] .list-group-item, html[data-theme="dark"] #pang-photo {
+    html[data-theme="dark"] .bg-white, html[data-theme="dark"] .card, html[data-theme="dark"] .modal-content, html[data-theme="dark"] .list-group-item {
         background: #20262d !important; color: #e1e6eb;
     }
     html[data-theme="dark"] .navbar-light .navbar-brand, html[data-theme="dark"] .navbar-light .navbar-nav .active > .nav-link,
     html[data-theme="dark"] .navbar-light .nav-link:hover, html[data-theme="dark"] .text-body, html[data-theme="dark"] .text-dark, html[data-theme="dark"] .close { color: #f3f6fa !important; }
     html[data-theme="dark"] .text-muted, html[data-theme="dark"] .resume em, html[data-theme="dark"] .cv em, html[data-theme="dark"] .navbar-light .navbar-nav .nav-link,
     html[data-theme="dark"] .navbar-light .navbar-toggler, html[data-theme="dark"] .btn-outline-secondary, html[data-theme="dark"] .blog-content blockquote { color: #b8c3cf !important; }
-    html[data-theme="dark"] a, html[data-theme="dark"] .pang-link:hover, html[data-theme="dark"] .navbar-light .navbar-brand:hover { color: #8bc7ff; }
+    html[data-theme="dark"] a, html[data-theme="dark"] .navbar-light .navbar-brand:hover { color: #8bc7ff; }
     html[data-theme="dark"] a:hover { color: #c7e4ff; }
     html[data-theme="dark"] hr, html[data-theme="dark"] .border-top, html[data-theme="dark"] .border-bottom, html[data-theme="dark"] .blog-content th, html[data-theme="dark"] .blog-content td,
     html[data-theme="dark"] .blog-content h2, html[data-theme="dark"] .list-group-item, html[data-theme="dark"] .modal-header { border-color: #414a54 !important; }
@@ -281,16 +330,50 @@ div.lazy {
     .pang-tail { animation: pang-swish 1.6s ease-in-out infinite alternate; }
     .pang-body, .pang-face { animation: pang-bob .43s ease-in-out infinite alternate; }
     .pang-eyes { animation: pang-blink 4.7s infinite; }
-    .footer-alignment:has(button:focus-visible) .panghu,
-    .footer-alignment:has(button:focus-visible) .panghu * { animation-play-state: paused; }
-    @media (hover: hover) {
-        .footer-alignment:hover::before, .footer-alignment:hover .panghu,
-        .footer-alignment:hover .panghu * { animation-play-state: paused; }
+    .panghu:is([data-pose], .petted, .curious, :has(button:focus-visible)),
+    .panghu:is([data-pose], .petted, .curious, :has(button:focus-visible)) :is(button, svg) {
+        animation-play-state: paused;
     }
-    .panghu button:is(:hover,:focus-visible) .pang-face {
-        animation: none; transform: rotate(-9deg);
+    .panghu:is([data-pose], .petted, .curious, :has(button:focus-visible)) .pang-leg { animation: none; }
+    .panghu[data-pose="groom"] .pang-front { visibility: hidden; }
+    .panghu[data-pose="groom"] .pang-paw,
+    .panghu[data-pose="groom"] .pang-tongue { display: block; }
+    .panghu[data-pose="groom"] .pang-face { animation: pang-lick .7s ease-in-out 4; }
+    .panghu[data-pose="stretch"] .pang-body {
+        transform-origin: 14px 17px; animation: pang-stretch 2.2s ease-in-out;
     }
-    .panghu button:is(:hover,:focus-visible) .pang-leg { animation: none; }
+    .panghu[data-pose="stretch"] :is(.pang-front, .pang-front-far) {
+        animation: pang-reach 2.2s ease-in-out;
+    }
+    .panghu[data-pose="stretch"] .pang-face { animation: pang-lower 2.2s ease-in-out; }
+    .panghu[data-pose="sleep"] .pang-leg { transform: translateY(5px) scaleY(.48); }
+    .panghu[data-pose="sleep"] .pang-tail { transform: translateY(4px) rotate(-26deg); }
+    .panghu[data-pose="sleep"] .pang-body { animation: pang-breathe 2.1s ease-in-out infinite alternate; }
+    .panghu[data-pose="sleep"] .pang-face { animation: none; transform: translateY(7px) rotate(7deg); }
+    .panghu[data-pose="sleep"] .pang-eyes { animation: none; transform: scaleY(.14); }
+    .panghu:is(.petted, .curious, :has(button:focus-visible)) :is(.pang-leg, .pang-body, .pang-tail, .pang-eyes, .pang-face) {
+        animation: none; transform: none; visibility: visible;
+    }
+    .panghu:is(.petted, .curious, :has(button:focus-visible)) :is(.pang-paw, .pang-tongue) { display: none; }
+    .panghu:is(.petted, .curious, :has(button:focus-visible)) .pang-face { transform: rotate(-7deg); }
+    .panghu:is(.petted, .curious, :has(button:focus-visible)) .pang-eyes { transform: translateY(-1px); }
+    .panghu.petted .pang-heart { animation: pang-love 1.4s ease-out; }
+}
+.pang-heart, .pang-paw, .pang-tongue { display: none; }
+.panghu.petted .pang-heart { display: block; }
+.panghu button:focus-visible { outline-offset: -2px; }
+@keyframes pang-love {
+    from { transform: translateY(6px); }
+    75% { opacity: 1; }
+    to { opacity: 0; }
+}
+@keyframes pang-lick { 50% { transform: translateY(2px) rotate(6deg); } }
+@keyframes pang-stretch { 35%, 70% { transform: rotate(14deg); } }
+@keyframes pang-reach { 35%, 70% { transform: translate(3px, 3px) rotate(-42deg); } }
+@keyframes pang-lower { 35%, 70% { transform: translateY(6px) rotate(5deg); } }
+@keyframes pang-breathe {
+    from { transform: translateY(4px); }
+    to { transform: translateY(5px); }
 }
 
 @keyframes pang-rest {
