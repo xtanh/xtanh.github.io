@@ -221,6 +221,7 @@ div.lazy {
     html[data-theme="dark"] .blog-content h2, html[data-theme="dark"] .list-group-item, html[data-theme="dark"] .modal-header { border-color: #414a54 !important; }
     html[data-theme="dark"] .blog-toc, html[data-theme="dark"] .blog-content th, html[data-theme="dark"] .blog-content tbody tr:nth-child(even),
     html[data-theme="dark"] .badge-light, html[data-theme="dark"] .list-group-item-action:hover { background: #2a323e; color: #e1e6eb; }
+    html[data-theme="dark"] img[src$="/hzau-transparent.png"] { filter: brightness(1.55); }
     html[data-theme="dark"] .footer-alignment::before { filter: brightness(.72) saturate(.8); }
     html[data-theme="dark"] .panghu svg { filter: none; }
 }
